@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BODMAS Game</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        color: white;
+    }
+
+    .container {
+        background: rgba(0,0,0,0.3);
+        padding: 30px;
+        border-radius: 15px;
+        text-align: center;
+        width: 350px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+        margin-bottom: 10px;
+    }
+
+    #question {
+        font-size: 24px;
+        margin: 20px 0;
+    }
+
+    input {
+        padding: 10px;
+        width: 80%;
+        border-radius: 8px;
+        border: none;
+        font-size: 16px;
+    }
+
+    button {
+        margin-top: 15px;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        background: #ffcc00;
+        color: black;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #ffaa00;
+    }
+
+    #result {
+        margin-top: 15px;
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+    .score {
+        margin-top: 10px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>BODMAS Game 🎮</h1>
+    <p id="question"></p>
+
+    <input type="number" id="answer" placeholder="Enter answer">
+    <br>
+
+    <button onclick="checkAnswer()">Submit</button>
+    <button onclick="generateQuestion()">Next</button>
+
+    <p id="result"></p>
+    <p class="score">Score: <span id="score">0</span></p>
+</div>
+
+<script>
+let correctAnswer;
+let score = 0;
+
+function generateQuestion() {
+    let a = Math.floor(Math.random()*10);
+    let b = Math.floor(Math.random()*10);
+    let c = Math.floor(Math.random()*10);
+
+    let operators = ["+", "-", "*"];
+    let op1 = operators[Math.floor(Math.random()*3)];
+    let op2 = operators[Math.floor(Math.random()*3)];
+
+    let question = `${a} ${op1} ${b} ${op2} ${c}`;
+    correctAnswer = eval(question);
+
+    document.getElementById("question").innerText = question;
+    document.getElementById("result").innerText = "";
+    document.getElementById("answer").value = "";
+}
+
+function checkAnswer() {
+    let userAnswer = document.getElementById("answer").value;
+
+    if(userAnswer == correctAnswer) {
+        document.getElementById("result").innerText = "Correct ✅";
+        score++;
+    } else {
+        document.getElementById("result").innerText = "Wrong ❌ Correct: " + correctAnswer;
+    }
+
+    document.getElementById("score").innerText = score;
+}
+
+generateQuestion();
+</script>
+
+</body>
+</html>
